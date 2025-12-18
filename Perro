@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+// Definición de la CLASE 'Perro' con encapsulamiento
+class Perro {
+private:
+    // Atributos (ahora privados)
+    std::string nombre;
+    std::string raza;
+    int edad;
+public:
+    // Constructor
+    Perro(const std::string& n, const std::string& r, int e)
+        : nombre(n), raza(r), edad(e) {}
+
+    // Métodos públicos
+    void ladrar() const {
+        std::cout << nombre << " dice: ¡Guau! ¡Guau!" << std::endl;
+    }
+
+    void presentar() const {
+        std::cout << "Hola, soy " << nombre << ", un " << raza
+                  << " de " << edad << " años." << std::endl;
+    }
+    // Getters
+    std::string getNombre() const { return nombre; }
+    std::string getRaza() const { return raza; }
+    int getEdad() const { return edad; }
+    // Setters con validación
+    void setEdad(int e) {
+        if (e >= 0) {
+            edad = e;
+        }
+    }
+};
+int main() {
+    // Creación de objetos usando constructor
+    Perro perro1("Firulais", "Mestizo Jugueton", 3);
+    Perro perro2("Loki", "Pastor Aleman", 5);
+
+    std::cout << "Conozcamos a nuestras mascotas" << std::endl;
+    perro1.presentar();
+    perro1.ladrar();
+    std::cout << std::endl;
+    perro2.presentar();
+    perro2.ladrar();
+    std::cout << "\nCarlos Fernando Machaca Carrillo\n";
+    std::cout << "\nLuis Hidalgo Pedraza\n";
+    std::cout << "\nJaime Maldonado Ibañez\n";
+    return 0;
+}
